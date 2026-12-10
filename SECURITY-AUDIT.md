@@ -1,16 +1,15 @@
-# Security review — 2026-11-14
+# Security review — 2026-12-10
 
-This is a partial remediation, not a certification that the repository is free of vulnerabilities. Changes remain in a draft pull request pending review.
+This updates the existing security PR. These changes have not been merged into the default branch. OSV advisory ranges were matched locally against lockfiles; no dependency inventory was uploaded to npm. Counts are advisory matches per package path, including development dependencies, not unique CVEs. High/moderate/low findings remain.
 
-## .
+## betterTogether
 
-npm findings before: {"info": 0, "low": 5, "moderate": 14, "high": 45, "critical": 13, "total": 77}. After remediation: {"info": 0, "low": 0, "moderate": 5, "high": 11, "critical": 0, "total": 16}.
-Counts refer to dependency findings in this project, including development dependencies. Projects without a committed lockfile were first resolved to create an auditable baseline. Production builds were checked on Node.js 24 with CI=true, npm ci --ignore-scripts --legacy-peer-deps and NODE_OPTIONS=--openssl-legacy-provider for legacy Webpack compatibility; these builds are not browser end-to-end tests.
+Critical matches: 3 → 0. Remaining counts: {"HIGH": 23, "MODERATE": 27, "LOW": 9}.
+Updates: cross-spawn, websocket-driver.
 
-Production build/test result: `{   "project": "betterTogether",   "install_exit": 0,   "build_exit": 0 }`.
+- Resolved `cross-spawn` match: https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+- Resolved `websocket-driver` match: https://github.com/advisories/GHSA-v36f-rjg3-3v46
 
-### Remaining advisories
+Build result: `{   "project": "betterTogether",   "manifest_sha256": "26657243310a3019a16599604524005e643996662f144c8c1028741c3d0f8c6a",   "lock_sha256": "1896c8c6635c6fe4153a7618f940cc64769bb1f532888b8e9e0aee904c853752",   "install_exit": 0,   "build_exit": 0 }`.
 
-- `webpack-dev-server`: high; requires dependency migration. https://github.com/advisories/GHSA-4v9v-hfq4-rm2v https://github.com/advisories/GHSA-79cf-xcqc-c78w https://github.com/advisories/GHSA-9jgg-88mc-972h https://github.com/advisories/GHSA-f5vj-f2hx-8m93 https://github.com/advisories/GHSA-m28w-2pqf-7qgj https://github.com/advisories/GHSA-mx8g-39q3-5c79
-
-Do not treat compatible lockfile updates as completion of the framework migrations above.
+Validation uses npm installs with --ignore-scripts --legacy-peer-deps --no-audit. Legacy web builds use Node.js 24 and NODE_OPTIONS=--openssl-legacy-provider. Private applications are tested without publishing inventory data. Browser E2E, signed native releases and real external email/API delivery are not certified.

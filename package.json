@@ -37,5 +37,10 @@
     "webpack-cli": "^4.7.2",
     "webpack-dev-server": "^3.11.2",
     "sass": "^1.108.2"
+  },
+  "overrides": {
+    "cross-spawn@^6.0.0": "^6.0.7",
+    "cross-spawn@^7.0.0": "^7.1.2",
+    "websocket-driver": "^0.8.3"
   }
 }
